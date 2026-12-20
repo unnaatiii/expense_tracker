@@ -1,0 +1,67 @@
+
+import csv
+
+from expense import Expenses
+import expense
+
+
+def main():
+    print(f"Running expense tracker!")
+    #take input from users
+    expense= get_user_expense()
+    #giving the file path
+    expenses_file_path="expenses.csv"
+
+
+    #record it in a file
+    save_exp_to_file(expense, expenses_file_path)
+
+    #read the file & summarize all the expenses
+    summarize_exp(expenses_file_path)
+
+def get_user_expense():
+    print (F"getting user expense")
+    expense_name= input ("Enter the Expense name: ")
+    expense_amount= float (input ("Enter the Amount spend on this: "))
+    print (f"You've entered {expense_name}, of ₹{expense_amount}")
+    expense_categories = [
+    "🍔 Food",
+    "🏠 Home",
+    "💼 Work",
+    "🎉 Fun",
+    "✨ Misc"
+]
+    #creatung a list for user to choose
+    while True:
+        print("select a Category: ")
+        for i, category_name in enumerate(expense_categories):
+            print (f"{i+1}, {category_name}")
+
+        value_range=f"[1-{len(expense_categories)}]"
+        selected_index=int (input(f"Enter the Category Number{value_range}: ")) -1
+
+# making sure the selected number falls within the limit, else we ask users to re-enter
+        if selected_index in range(len(expense_categories)):
+         #selected_category = expense_categories[selected_index]
+         selected_category=expense_categories[selected_index]
+         print(f"You made an expense of ₹{expense_amount} for {expense_name} under the category {selected_category}")
+         new_expense= Expenses(name=expense_name, category=selected_category, amount=expense_amount )
+         return new_expense
+         
+        else:
+            print("invalid selection! Retry")
+    
+    
+def save_exp_to_file(expense : Expenses, expenses_file_path):
+    print (F"saving the expense: {expense} to {expenses_file_path}")
+    with open(expenses_file_path, "a") as f:
+        f. write(f"{expense.name}, {expense.amount}, {expense.category}\n")
+    
+def summarize_exp(expenses_file_path):
+    print (F"summarizing the expense")
+    pass
+    
+
+
+if __name__ == "__main__":
+    main()
