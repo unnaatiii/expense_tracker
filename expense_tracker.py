@@ -58,8 +58,11 @@ def save_exp_to_file(expense : Expenses, expenses_file_path):
         f. write(f"{expense.name}, {expense.amount}, {expense.category}\n")
     
 def summarize_exp(expenses_file_path):
-    print (F"summarizing the expense")
-    pass
+    print (F"summarizing user expense")
+    with open(expenses_file_path, "r") as f:
+        lines= f.readlines()
+        for line in lines:
+            print(line)
     
 
 
