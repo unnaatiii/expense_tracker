@@ -1,20 +1,19 @@
 
 import csv
+from typing import List
 
 from expense import Expenses
-import expense
-
 
 def main():
     print(f"Running expense tracker!")
-    #take input from users
-    expense= get_user_expense()
-    #giving the file path
+    # #giving the file path
     expenses_file_path="expenses.csv"
 
-
-    #record it in a file
-    save_exp_to_file(expense, expenses_file_path)
+    # #take input from users
+    # expense= get_user_expense()
+    
+    # #record it in a file
+    # save_exp_to_file(expense, expenses_file_path)
 
     #read the file & summarize all the expenses
     summarize_exp(expenses_file_path)
@@ -55,14 +54,29 @@ def get_user_expense():
 def save_exp_to_file(expense : Expenses, expenses_file_path):
     print (F"saving the expense: {expense} to {expenses_file_path}")
     with open(expenses_file_path, "a") as f:
-        f. write(f"{expense.name}, {expense.amount}, {expense.category}\n")
+        f.write(f"{expense.name}, {expense.amount}, {expense.category}\n")
     
 def summarize_exp(expenses_file_path):
     print (F"summarizing user expense")
+    expenses: List [Expenses]=[] #created a blank list
     with open(expenses_file_path, "r") as f:
         lines= f.readlines()
         for line in lines:
-            print(line)
+            clean_line = line.strip()  #using stip to clean the lines
+            expense_name, expense_amount, expense_category = clean_line.split(",") #split the output in diff columns using the comma sperator
+            line_expense= Expenses(name=expense_name , amount=float (expense_amount) , category=expense_category)
+           
+            expenses.append(line_expense) #add new item to the list
+        
+    amount_by_category = {}
+    for expense in expenses:
+        key= expense.category
+        if key in amount_by_category:
+            amount_by_category[key] += expense.amount
+        else:
+            amount_by_category[key] = expense.amount
+
+    print(amount_by_category)
     
 
 
