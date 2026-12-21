@@ -8,6 +8,7 @@ def main():
     print(f"Running expense tracker!")
     # #giving the file path
     expenses_file_path="expenses.csv"
+    budget = 1000
 
     # #take input from users
     # expense= get_user_expense()
@@ -16,7 +17,7 @@ def main():
     # save_exp_to_file(expense, expenses_file_path)
 
     #read the file & summarize all the expenses
-    summarize_exp(expenses_file_path)
+    summarize_exp(expenses_file_path, budget)
 
 def get_user_expense():
     print (F"getting user expense")
@@ -56,7 +57,7 @@ def save_exp_to_file(expense : Expenses, expenses_file_path):
     with open(expenses_file_path, "a") as f:
         f.write(f"{expense.name}, {expense.amount}, {expense.category}\n")
     
-def summarize_exp(expenses_file_path):
+def summarize_exp(expenses_file_path, budget):
     print (F"summarizing user expense")
     expenses: List [Expenses]=[] #created a blank list
     with open(expenses_file_path, "r") as f:
@@ -76,9 +77,18 @@ def summarize_exp(expenses_file_path):
         else:
             amount_by_category[key] = expense.amount
 
-    print(amount_by_category)
-    
+    print("Expenses By Category: ")
+    for key, amount in amount_by_category.items():
+        print(f" {key} : ₹{amount:.2f}")
 
+    total_spent=sum([ex.amount for ex in expenses])
+    print (f"You've spent ₹{total_spent:.2f} this month!")
+
+    remaining_budget = budget - total_spent #show the budget available in hand
+    if (budget>total_spent):
+        print(f"You are still left with ₹{remaining_budget} in hands!")
+    else:
+        print(f"ops! you're going over budget {total_spent-budget}")
 
 if __name__ == "__main__":
     main()
